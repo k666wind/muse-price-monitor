@@ -3,7 +3,6 @@
 每日監察產品價錢、存貨同 promotion，結果寫入 JSON，呢個 repo 入面嘅 PWA 直接讀嗰啲 JSON 嚟顯示。
 
 ## 檔案結構
-
 ```
 .
 ├── index.html # PWA 主頁（GitHub Pages 用）
