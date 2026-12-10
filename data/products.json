@@ -1,0 +1,1 @@
+{"note":"要監察嘅產品清單。加產品請參考 data/products.example.json 的格式。reminder_flag 為 true 的產品才會發通知。","products":[],"version":1}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Price Monitor — 產品價錢監察</title>
+<meta name="description" content="產品價錢、存貨及 promotion 監察">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif; background: #0f172a; color: #e2e8f0; }
+  header { padding: 28px 20px 12px; max-width: 960px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .muted { color: #94a3b8; font-size: 14px; }
+  main { max-width: 960px; margin: 0 auto; padding: 0 20px 48px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+  .stat { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px; }
+  .stat b { display: block; font-size: 26px; }
+  .stat span { color: #94a3b8; font-size: 13px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  input, select, button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
+  input { flex: 1; min-width: 180px; }
+  button { cursor: pointer; background: #0284c7; border-color: #0284c7; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+  .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .card h2 { margin: 0 0 4px; font-size: 19px; }
+  .badge { white-space: nowrap; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .stock-in { background: #14532d; color: #bbf7d0; }
+  .stock-out { background: #7f1d1d; color: #fecaca; }
+  .stock-low { background: #78350f; color: #fde68a; }
+  .stock-unknown { background: #334155; color: #cbd5e1; }
+  .price-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 10px; }
+  .label { color: #94a3b8; font-size: 13px; margin-bottom: 2px; }
+  .price { font-size: 24px; font-weight: 800; }
+  .baseline, .diff { font-size: 18px; font-weight: 700; }
+  .good { color: #4ade80; }
+  .bad { color: #f87171; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag { background: #334155; padding: 4px 9px; border-radius: 999px; font-size: 13px; }
+  .tag-below { background: #14532d; color: #bbf7d0; }
+  .tag-target { background: #1e3a8a; color: #bfdbfe; }
+  .tag-promo { background: #701a75; color: #f5d0fe; }
+  .tag-off { opacity: 0.6; }
+  .chart-wrap { height: 180px; margin: 8px 0; }
+  .chart-wrap canvas { width: 100% !important; height: 100% !important; }
+  .stock-history { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+  .dots { display: flex; gap: 5px; flex-wrap: wrap; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .card-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .card-foot a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+  #empty { display: none; background: #1e293b; border: 1px dashed #475569; border-radius: 12px; padding: 20px; }
+  #status { color: #f87171; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } .price-row { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>💰 產品價錢監察</h1>
+  <p class="muted" id="updated">載入中…</p>
+  <p id="status"></p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="stat-total">0</b><span>監察中產品</span></div>
+    <div class="stat"><b id="stat-instock">0</b><span>有貨</span></div>
+    <div class="stat"><b id="stat-below">0</b><span>平過 baseline</span></div>
+    <div class="stat"><b id="stat-promo">0</b><span>有 promotion</span></div>
+  </div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="搜尋產品名…" aria-label="搜尋產品名">
+    <select id="filter" aria-label="篩選">
+      <option value="all">全部</option>
+      <option value="below">只睇平過 baseline</option>
+      <option value="in_stock">只睇有貨</option>
+      <option value="out_of_stock">只睇冇貨</option>
+    </select>
+    <button id="refresh" type="button">重新載入</button>
+  </div>
+  <div id="list"></div>
+  <div id="empty">未有產品。</div>
+  <p class="muted">資料來源：呢個 repo 入面嘅 <code>data/latest.json</code> 同 <code>data/history.json</code>，每日更新一次。價錢以商店頁面為準。</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
