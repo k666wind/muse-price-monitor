@@ -15,14 +15,21 @@ index.html / app.js  (PWA 讀上面兩個 JSON 顯示)
 
 ## Alert 規則
 
-只有 `reminder_flag: true` 的產品會通知，符合以下任何一項：
+只有 `reminder_flag: true` 的產品會通知，價錢一律用**單位價**比較，符合以下任何一項：
 
-1. 現價 ≤ `target_price`（如果有設）
-2. 現價 ≤ `baseline_price`
+1. 單位價 ≤ `target_price`（如果有設）
+2. 單位價 ≤ `baseline_price`
 3. 存貨由 `out_of_stock` / `limited` 變成 `in_stock`
 4. 出現新的 promotion（`promo` 由 false 變 true，或 `promo_text` 變了）
 
-通知用簡潔表格形式，一行一款產品：產品、新價、baseline、平幾多、存貨、promotion。
+通知用簡潔表格形式，一行一款產品：產品、單位價、標價、baseline、平幾多、存貨、promotion（包括要買幾多件先有嗰個單位價）。
+
+## 單位價點計
+
+- 冇 promotion：單位價 = 標價。
+- **Buy 2 for £35**：單位價 = £35 ÷ 2 = £17.50，要買 2 件。
+- **買 3 送 1**（單件 £24.99）：畀 3 件錢拎 4 件，單位價 = 3 × £24.99 ÷ 4 = £18.74。
+- 每次檢查同時記低 `listed_price`（標價）、`unit_price`（單位價）、`promo_text`、`promo_quantity`、`promo_total_price`，PWA 會兩個價一齊顯示，唔會淨係得個平價數字。
 
 ## 檢查不到怎麼辦
 

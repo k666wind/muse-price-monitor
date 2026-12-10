@@ -49,21 +49,37 @@
 | `url` | 產品頁連結，一定要係商店本身嘅產品頁 |
 | `store` | 商店名，例如 Amazon UK、Currys |
 | `currency` | 貨幣，`GBP` / `HKD` / `USD` 等 |
-| `baseline_price` | 比較基準價，低過呢個價就係「平過 baseline」 |
-| `target_price` | 目標價（可空，`null`），低過呢個價先通知 |
+| `baseline_price` | 比較基準價（**單位價，每件**），低過呢個價就係「平過 baseline」 |
+| `target_price` | 目標價（**單位價，每件**，可空，`null`），低過呢個價先通知 |
 | `reminder_flag` | `true` 先會通知，`false` 淨係記錄，唔通知 |
 | `variant` | 顏色 / 容量 / 尺寸等（可空） |
 | `notes` | 備註（可空） |
 
 `data/products.example.json` 有兩個完整例子，照住抄就得。
 
+## 價錢用單位價比較
+
+`baseline_price` 同 `target_price` 都係**每件單位價**，檢查嗰陣會用 promotion 計返嘅單位價嚟比較，唔係單件標價。每次檢查會同時記低三樣：
+
+- `listed_price`：單件標價（冇 promotion 嗰個價）
+- `unit_price`：promotion 計返嘅每件價，即係 `current_price`
+- `promo_text` / `promo_quantity` / `promo_total_price`：promotion 原文、要買幾多件、總共幾錢
+
+例子：
+
+- **Buy 2 for £35**：單位價 = £35 ÷ 2 = **£17.50**，要買 2 件先有呢個價
+- **買 3 送 1**（單件 £24.99）：畀 3 件錢拎 4 件，單位價 = 3 × £24.99 ÷ 4 = **£18.74**
+- **冇 promotion**：單位價 = 標價
+
+PWA 會同時顯示標價同單位價，promotion 嗰格會寫明要買幾多件先有嗰個單位價，唔會淨係得個平價數字。
+
 ## 每日監察
 
 1. 讀 `data/products.json`。
-2. 逐款去產品頁 check：現價、存貨（`in_stock` / `out_of_stock` / `limited` / `unknown`）、有冇 promotion。
-3. 更新 `data/latest.json`（最新狀態），並喺 `data/history.json` append 當日一筆。
-4. `reminder_flag` 係 `true` 而又符合以下任何一項，就通知：
-- 現價 ≤ `target_price`（有設嘅話），或現價 ≤ `baseline_price`
+2. 逐款去產品頁 check：現價、存貨（`in_stock` / `out_of_stock` / `limited` / `unknown`）、有冇 promotion，並計返單位價。
+3. 更新 `data/latest.json`（最新狀態），並喺 `data/history.json` append 當日一筆，同時記低標價、單位價同 promotion 詳情。
+4. `reminder_flag` 係 `true` 而又符合以下任何一項，就通知（價錢全部用**單位價**比較）：
+   - 單位價 ≤ `target_price`（有設嘅話），或單位價 ≤ `baseline_price`
 - 由冇貨變有貨
 - 出現新 promotion
 5. Check 唔到價錢會記做 `unknown`，唔會當係冇貨。

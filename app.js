@@ -35,7 +35,7 @@ async function loadJson(path) {
 
 function historyFor(id) {
   return history
-    .filter((e) => e.product_id === id && e.price !== null && e.price !== undefined)
+    .filter((e) => e.product_id === id && (e.unit_price ?? e.price) !== null && (e.unit_price ?? e.price) !== undefined)
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
 }
 
@@ -49,7 +49,7 @@ function renderSummary() {
   const total = latest.length;
   const inStock = latest.filter((p) => p.stock_status === 'in_stock').length;
   const below = latest.filter(
-    (p) => p.current_price !== null && p.baseline_price && p.current_price <= p.baseline_price
+    (p) => (p.unit_price ?? p.current_price) !== null && p.baseline_price && (p.unit_price ?? p.current_price) <= p.baseline_price
   ).length;
   const promo = latest.filter((p) => p.promo).length;
   document.getElementById('stat-total').textContent = total;
@@ -63,7 +63,8 @@ function productCard(p) {
   const sh = stockHistoryFor(p.product_id || p.id);
   const id = p.product_id || p.id;
   const baseline = p.baseline_price;
-  const current = p.current_price;
+  const current = p.unit_price ?? p.current_price;
+  const listed = p.listed_price ?? p.current_price;
   const diff = current !== null && baseline ? (current - baseline) / baseline : null;
   const isBelow = current !== null && baseline && current <= baseline;
   const targetHit = p.target_price && current !== null && current <= p.target_price;
@@ -81,14 +82,14 @@ function productCard(p) {
       <span class="badge ${STOCK_CLASS[p.stock_status] || 'stock-unknown'}">${STOCK_LABEL[p.stock_status] || '唔肯定'}</span>
     </div>
     <div class="price-row">
-      <div><div class="label">現價</div><div class="price">${fmtPrice(current, p.currency)}</div></div>
-      <div><div class="label">Baseline</div><div class="baseline">${fmtPrice(baseline, p.currency)}</div></div>
+      <div><div class="label">單位價</div><div class="price">${fmtPrice(current, p.currency)}</div></div>
+      <div><div class="label">標價（單件）</div><div class="baseline">${fmtPrice(listed, p.currency)}</div></div>
       <div><div class="label">對比 baseline</div><div class="diff ${isBelow ? 'good' : 'bad'}">${fmtPct(diff) || '—'}</div></div>
     </div>
     <div class="tags">
-      ${isBelow ? '<span class="tag tag-below">平過 baseline</span>' : ''}
-      ${targetHit ? '<span class="tag tag-target">到目標價</span>' : ''}
-      ${p.promo ? `<span class="tag tag-promo">Promotion${p.promo_text ? '：' + escapeHtml(p.promo_text) : ''}</span>` : ''}
+      ${isBelow ? '<span class="tag tag-below">平過 baseline（單位價）</span>' : ''}
+      ${targetHit ? '<span class="tag tag-target">到目標價（單位價）</span>' : ''}
+      ${p.promo ? `<span class="tag tag-promo">Promotion：${escapeHtml(p.promo_text || '')}${p.promo_quantity ? ` · 每件 ${fmtPrice(current, p.currency)}，要買 ${p.promo_quantity} 件` : ''}</span>` : ''}
       ${p.reminder_flag ? '<span class="tag">有提醒</span>' : '<span class="tag tag-off">冇提醒</span>'}
     </div>
     <div class="chart-wrap">
@@ -121,8 +122,8 @@ function drawCharts() {
         labels: h.map((e) => e.date),
         datasets: [
           {
-            label: '價錢',
-            data: h.map((e) => e.price),
+            label: '單位價',
+            data: h.map((e) => e.unit_price ?? e.price),
             borderColor: '#38bdf8',
             backgroundColor: 'rgba(56,189,248,0.15)',
             fill: true,
