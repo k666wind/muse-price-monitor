@@ -3,6 +3,7 @@
 每日監察產品價錢、存貨同 promotion，結果寫入 JSON，呢個 repo 入面嘅 PWA 直接讀嗰啲 JSON 嚟顯示。
 
 ## 檔案結構
+
 ```
 .
 ├── index.html # PWA 主頁（GitHub Pages 用）
@@ -26,18 +27,22 @@
 
 ```json
 {
-"id": "sony-wh1000xm6-black",
-"name": "Sony WH-1000XM6 黑色",
-"url": "https://example.com/product-page",
-"store": "Amazon UK",
-"currency": "GBP",
-"baseline_price": 349.00,
-"target_price": 299.00,
-"reminder_flag": true,
-"variant": "黑色",
-"notes": ""
+  "id": "sony-wh1000xm6-black",
+  "name": "Sony WH-1000XM6 黑色",
+  "store": "John Lewis",
+  "url": "https://example.com/product-page",
+  "product_group": "sony-wh1000xm6",
+  "currency": "GBP",
+  "baseline_price": 349.0,
+  "target_price": 299.0,
+  "reminder_flag": true,
+  "tags": ["耳機"],
+  "variant": "黑色",
+  "notes": ""
 }
 ```
+
+所有 JSON 檔都用 pretty print（indent 2），方便直接打開睇同修改。
 
 欄位說明：
 
@@ -46,7 +51,9 @@
 | `id` | 唯一識別碼，用英文、數字同 `-`，唔好有空格 |
 | `name` | 產品名（PWA 顯示用） |
 | `url` | 產品頁連結，一定要係商店本身嘅產品頁 |
-| `store` | 商店名，例如 Amazon UK、Currys |
+| `store` | 商店名，例如 Screwfix、Currys |
+| `product_group` | 同一款產品、唔同商店用同一個值，PWA 會合併成一個 tile，逐間商店一行 |
+| `tags` | 產品標籤陣列，同一 `product_group` 共用；PWA 可以加 tag 同用 tag 篩選 |
 | `currency` | 貨幣，`GBP` / `HKD` / `USD` 等 |
 | `baseline_price` | 比較基準價（**單位價，每件**），低過呢個價就係「平過 baseline」 |
 | `target_price` | 目標價（**單位價，每件**，可空，`null`），低過呢個價先通知 |
@@ -91,11 +98,19 @@ PWA 會同時顯示標價同單位價，promotion 嗰格會寫明要買幾多件
 
 PWA 會顯示：
 
-- 每款產品：現價、baseline、平幾多、存貨狀態、promotion、去商店連結
-- 價錢走勢圖：history 入面嘅價錢，baseline 畫一條參考線
-- 存貨歷史：每日有貨 / 冇貨 / 唔肯定
-- 篩選：全部 / 只睇跌穿 baseline / 有貨 / 冇貨，仲可以搜尋產品名
+- 每款產品一個 tile：同一款產品唔同商店合併顯示，逐間商店一行，單位價、標價、baseline、目標價、平幾多、存貨狀態、promotion 詳情同去商店連結都逐間分開
+- 價錢走勢圖：每間商店一條單位價線，baseline 用虛線表示
+- 存貨歷史：逐間商店每日有貨 / 冇貨 / 唔肯定
+- 頂部四格統計（監察中產品 / 有貨 / 平過 baseline / 有 promotion）可以撳嚟篩選，再撳同一格取消篩選
+- Tag：喺 tile 入面加 / 刪 tag，撳 tag 或者用 tag 篩選列只睇嗰個 tag 嘅產品
+- 刪除商店：每間商店有刪除掣，要經過三次確認（兩次確認加輸入商店名）先會刪除，避免錯手
 
-PWA 唔需要 backend，純粹讀 `data/latest.json` 同 `data/history.json`。
+### Tag 同刪除點樣持久化
+
+PWA 係靜態頁，冇 backend，預設唔可以直接寫返 GitHub。所以加 tag / 刪除會先即刻儲喺嗰部裝置嘅 localStorage，唔會唔見，亦可以匯出本地備份或者匯出更新咗嘅 `products.json`。
+
+如果想自動同步返去 GitHub 嘅 `data/products.json`（刪除仲會同步 `latest.json` / `history.json`），喺 PWA 底部「Tag / 刪除同步設定」貼一個只限呢個 repo、Contents read/write 權限嘅 fine-grained personal access token。Token 只儲喺嗰部裝置嘅瀏覽器，唔會寫入 repo。唔設定 token 都用到所有功能，只係 tag / 刪除唔會自動上 GitHub。
+
+PWA 唔需要 backend，讀 `data/products.json`、`data/latest.json` 同 `data/history.json` 顯示。
 
 > 注意：呢個 repo 係 private，但 GitHub Pages 出嚟嘅網頁本身係公開連結，任何人有連結都開到。如果唔想公開產品清單，唔好開 Pages，或者改用 public repo 之前先諗清楚。

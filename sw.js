@@ -1,4 +1,4 @@
-const CACHE = 'price-monitor-v1';
+const CACHE = 'price-monitor-v2';
 const APP_SHELL = ['./index.html', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -15,10 +15,10 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// 資料檔用 network-first，離線先用 cache；app shell 用 cache-first。
+// 資料檔用 network-first，離線先用 cache；app shell 用 stale-while-revalidate，確保新版會更新。
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  const isData = url.pathname.endsWith('latest.json') || url.pathname.endsWith('history.json');
+  const isData = /\/(products|latest|history)\.json$/.test(url.pathname);
   if (isData) {
     event.respondWith(
       fetch(event.request)
@@ -32,6 +32,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request).then((cached) => {
+      const network = fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
 });

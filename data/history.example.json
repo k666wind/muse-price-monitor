@@ -1,1 +1,19 @@
-{"entries":[{"checked_at":"2026-12-10T08:00:00+00:00","currency":"GBP","date":"2026-12-10","listed_price":24.99,"note":"單位價要買 2 件先有","price":17.5,"product_id":"sony-wh1000xm6-black","promo":true,"promo_quantity":2,"promo_text":"Buy 2 for £35","promo_total_price":35.0,"stock_status":"in_stock","unit_price":17.5}]}
+{
+  "entries": [
+    {
+      "date": "2026-12-10",
+      "product_id": "sony-wh1000xm6-black",
+      "unit_price": 17.5,
+      "price": 17.5,
+      "listed_price": 24.99,
+      "currency": "GBP",
+      "stock_status": "in_stock",
+      "promo": true,
+      "promo_text": "Buy 2 for £35",
+      "promo_quantity": 2,
+      "promo_total_price": 35.0,
+      "note": "單位價要買 2 件先有",
+      "checked_at": "2026-12-10T08:00:00+00:00"
+    }
+  ]
+}
