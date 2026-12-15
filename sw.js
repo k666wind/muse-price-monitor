@@ -1,5 +1,5 @@
-const CACHE = 'price-monitor-v2';
-const APP_SHELL = ['./index.html', './app.js', './manifest.json', './icon.svg'];
+const CACHE = 'price-monitor-v3';
+const APP_SHELL = ['./index.html', './app.js?v=20261215-1', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(APP_SHELL)));
