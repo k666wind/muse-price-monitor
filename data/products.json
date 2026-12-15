@@ -12,7 +12,9 @@
       "baseline_price": 35.0,
       "target_price": 34.99,
       "reminder_flag": true,
-      "tags": [],
+      "tags": [
+        "household"
+      ],
       "variant": "",
       "notes": ""
     },
@@ -26,7 +28,105 @@
       "baseline_price": 20.0,
       "target_price": 18.0,
       "reminder_flag": true,
-      "tags": [],
+      "tags": [
+        "camping"
+      ],
+      "variant": "",
+      "notes": ""
+    },
+    {
+      "id": "zelda-ocarina-of-time-switch-2-argos",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Argos",
+      "url": "https://www.argos.co.uk/product/9846519",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "variant": "",
+      "notes": ""
+    },
+    {
+      "id": "zelda-ocarina-of-time-switch-2-very",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Very",
+      "url": "https://www.very.co.uk/nintendo-the-legend-of-zeldanbspocarina-of-time-nintendo-switch-2/1601289064.prd?",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "variant": "",
+      "notes": ""
+    },
+    {
+      "id": "zelda-ocarina-of-time-switch-2-smyths",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Smyths Toys",
+      "url": "https://www.smythstoys.com/uk/en-gb/gaming-and-tech/games/legend-of-zelda-gaming/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2/p/263650",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "variant": "",
+      "notes": ""
+    },
+    {
+      "id": "zelda-ocarina-of-time-switch-2-asda",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "ASDA",
+      "url": "https://direct.asda.com/george/toys-character/video-games/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2/060220980,default,pd.html",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "variant": "",
+      "notes": ""
+    },
+    {
+      "id": "zelda-ocarina-of-time-switch-2-entertainer",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "The Entertainer",
+      "url": "https://www.thetoyshop.com//gaming/video-games/Nintendo-Switch-2-The-Legend-Of-Zelda-Ocarina-Of-Time-Game/p/588551",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "variant": "",
+      "notes": ""
+    },
+    {
+      "id": "zelda-ocarina-of-time-switch-2-currys",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Currys",
+      "url": "https://www.currys.co.uk/products/nintendo-switch-2-the-legend-of-zelda-ocarina-of-time-10311292.html",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
       "variant": "",
       "notes": ""
     }

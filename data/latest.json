@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:59:28+00:00",
+  "generated_at": "2026-12-15T00:26:13+00:00",
   "note": "每款產品最新狀態，由每日監察更新。baseline_price / target_price 都是單位價；current_price 是單位價（已計 promotion），listed_price 是單件標價。",
   "products": [
     {
@@ -22,7 +22,9 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "reminder_flag": true,
-      "tags": [],
+      "tags": [
+        "household"
+      ],
       "checked_at": "2026-12-14T20:59:28+00:00"
     },
     {
@@ -45,8 +47,160 @@
       "promo_quantity": 2,
       "promo_total_price": 35.0,
       "reminder_flag": true,
-      "tags": [],
+      "tags": [
+        "camping"
+      ],
       "checked_at": "2026-12-14T20:59:28+00:00"
+    },
+    {
+      "product_id": "zelda-ocarina-of-time-switch-2-argos",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Argos",
+      "url": "https://www.argos.co.uk/product/9846519",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "unit_price": 54.99,
+      "current_price": 54.99,
+      "listed_price": 54.99,
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "diff_vs_baseline_pct": 0.0782,
+      "stock_status": "unknown",
+      "stock_note": "Add to trolley 可用，但送貨/自取存貨要入 postcode 先查到，未確認。",
+      "promo": false,
+      "promo_text": "",
+      "promo_quantity": null,
+      "promo_total_price": null,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "checked_at": "2026-12-15T00:26:13+00:00"
+    },
+    {
+      "product_id": "zelda-ocarina-of-time-switch-2-very",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Very",
+      "url": "https://www.very.co.uk/nintendo-the-legend-of-zeldanbspocarina-of-time-nintendo-switch-2/1601289064.prd?",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "unit_price": 54.99,
+      "current_price": 54.99,
+      "listed_price": 54.99,
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "diff_vs_baseline_pct": 0.0782,
+      "stock_status": "in_stock",
+      "stock_note": "產品頁顯示 In stock。",
+      "promo": false,
+      "promo_text": "",
+      "promo_quantity": null,
+      "promo_total_price": null,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "checked_at": "2026-12-15T00:26:13+00:00"
+    },
+    {
+      "product_id": "zelda-ocarina-of-time-switch-2-smyths",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Smyths Toys",
+      "url": "https://www.smythstoys.com/uk/en-gb/gaming-and-tech/games/legend-of-zelda-gaming/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2/p/263650",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "unit_price": 54.99,
+      "current_price": 54.99,
+      "listed_price": 54.99,
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "diff_vs_baseline_pct": 0.0782,
+      "stock_status": "in_stock",
+      "stock_note": "產品頁顯示 InStock。",
+      "promo": false,
+      "promo_text": "",
+      "promo_quantity": null,
+      "promo_total_price": null,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "checked_at": "2026-12-15T00:26:13+00:00"
+    },
+    {
+      "product_id": "zelda-ocarina-of-time-switch-2-asda",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "ASDA",
+      "url": "https://direct.asda.com/george/toys-character/video-games/the-legend-of-zelda-ocarina-of-time-nintendo-switch-2/060220980,default,pd.html",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "unit_price": 49.97,
+      "current_price": 49.97,
+      "listed_price": 49.97,
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "diff_vs_baseline_pct": -0.0202,
+      "stock_status": "out_of_stock",
+      "stock_note": "產品頁顯示 OutOfStock；價錢低過 target £50 但冇貨。",
+      "promo": false,
+      "promo_text": "",
+      "promo_quantity": null,
+      "promo_total_price": null,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "checked_at": "2026-12-15T00:26:13+00:00"
+    },
+    {
+      "product_id": "zelda-ocarina-of-time-switch-2-entertainer",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "The Entertainer",
+      "url": "https://www.thetoyshop.com//gaming/video-games/Nintendo-Switch-2-The-Legend-Of-Zelda-Ocarina-Of-Time-Game/p/588551",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "unit_price": 60.0,
+      "current_price": 60.0,
+      "listed_price": 60.0,
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "diff_vs_baseline_pct": 0.1765,
+      "stock_status": "in_stock",
+      "stock_note": "Online Only，Home Delivery 有貨，免費送貨（2 日內）；冇自取。",
+      "promo": false,
+      "promo_text": "",
+      "promo_quantity": null,
+      "promo_total_price": null,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "checked_at": "2026-12-15T00:26:13+00:00"
+    },
+    {
+      "product_id": "zelda-ocarina-of-time-switch-2-currys",
+      "name": "The Legend of Zelda: Ocarina of Time Nintendo Switch 2",
+      "store": "Currys",
+      "url": "https://www.currys.co.uk/products/nintendo-switch-2-the-legend-of-zelda-ocarina-of-time-10311292.html",
+      "product_group": "zelda-ocarina-of-time-switch-2",
+      "currency": "GBP",
+      "unit_price": 54.99,
+      "current_price": 54.99,
+      "listed_price": 54.99,
+      "baseline_price": 51.0,
+      "target_price": 50.0,
+      "diff_vs_baseline_pct": 0.0782,
+      "stock_status": "in_stock",
+      "stock_note": "Add to basket 可用，送貨同免費自取都有。另有買遊戲加指定耳機 8 折優惠，唔影響遊戲本身單位價。",
+      "promo": false,
+      "promo_text": "",
+      "promo_quantity": null,
+      "promo_total_price": null,
+      "reminder_flag": true,
+      "tags": [
+        "Switch 2"
+      ],
+      "checked_at": "2026-12-15T00:26:13+00:00"
     }
   ]
 }
