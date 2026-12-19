@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:01:58+00:00",
+  "generated_at": "2026-12-19T08:58:45+00:00",
   "note": "每款產品最新狀態，由每日監察更新。baseline_price / target_price 都是單位價；current_price 是單位價（已計 promotion），listed_price 是單件標價。",
   "products": [
     {
@@ -25,7 +25,7 @@
       "tags": [
         "household"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "quechua-wide-camping-chair-decathlon",
@@ -50,7 +50,7 @@
       "tags": [
         "camping"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-argos",
@@ -75,7 +75,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-very",
@@ -100,7 +100,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-smyths",
@@ -125,7 +125,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-asda",
@@ -140,8 +140,8 @@
       "baseline_price": 51.0,
       "target_price": 50.0,
       "diff_vs_baseline_pct": -0.0202,
-      "stock_status": "out_of_stock",
-      "stock_note": "產品頁顯示 OutOfStock；價錢低過 target £50 但冇貨。",
+      "stock_status": "in_stock",
+      "stock_note": "產品頁顯示 InStock；價錢低過 target £50，上次檢查係 OutOfStock，今次返貨。",
       "promo": false,
       "promo_text": "",
       "promo_quantity": null,
@@ -150,7 +150,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-entertainer",
@@ -175,7 +175,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-currys",
@@ -200,7 +200,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-18T21:01:58+00:00"
+      "checked_at": "2026-12-19T08:58:45+00:00"
     }
   ]
 }
