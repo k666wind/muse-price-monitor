@@ -763,8 +763,8 @@
       "promo_text": "",
       "promo_quantity": null,
       "promo_total_price": null,
-      "note": "Add to basket 可用，頁面寫 Check stock in your local store，個別分店存貨未確認。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "note": "Add to basket 可用，Collect 同 Deliver 都有；頁面寫 Check stock in your local store，個別分店存貨未確認。",
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -779,7 +779,7 @@
       "promo_quantity": 2,
       "promo_total_price": 35.0,
       "note": "產品頁顯示 InStock。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -794,7 +794,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "產品頁要入 postcode check stock 先查到送貨/自取存貨，未確認。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -809,7 +809,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "產品頁顯示 In stock。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -824,7 +824,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "產品頁顯示 InStock。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -839,7 +839,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "產品頁顯示 InStock；價錢低過 target £50。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -854,7 +854,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "Online Only，Add To Basket 同 Home Delivery 可用，免費送貨（2 日內）。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "checked_at": "2026-12-20T15:01:21+00:00"
     },
     {
       "date": "2026-12-20",
@@ -868,8 +868,8 @@
       "promo_text": "",
       "promo_quantity": null,
       "promo_total_price": null,
-      "note": "Add to basket 可用，送貨同免費自取都有。另有買遊戲加指定耳機 8 折優惠，唔影響遊戲本身單位價。",
-      "checked_at": "2026-12-20T08:59:03+00:00"
+      "note": "Add to basket 可用，送貨可用；免費自取要 check nearby stores，未確認。另有買遊戲加指定耳機 8 折優惠，唔影響遊戲本身單位價。",
+      "checked_at": "2026-12-20T15:01:21+00:00"
     }
   ]
 }
