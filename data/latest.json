@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:01:07+00:00",
+  "generated_at": "2026-12-20T08:59:03+00:00",
   "note": "每款產品最新狀態，由每日監察更新。baseline_price / target_price 都是單位價；current_price 是單位價（已計 promotion），listed_price 是單件標價。",
   "products": [
     {
@@ -16,7 +16,7 @@
       "target_price": 34.99,
       "diff_vs_baseline_pct": 0.3997,
       "stock_status": "in_stock",
-      "stock_note": "Collect / Deliver 都有，頁面寫 Check stock in your local store，個別分店存貨未確認。",
+      "stock_note": "Add to basket 可用，頁面寫 Check stock in your local store，個別分店存貨未確認。",
       "promo": false,
       "promo_text": "",
       "promo_quantity": null,
@@ -25,7 +25,7 @@
       "tags": [
         "household"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "quechua-wide-camping-chair-decathlon",
@@ -50,7 +50,7 @@
       "tags": [
         "camping"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-argos",
@@ -75,7 +75,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-very",
@@ -100,7 +100,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-smyths",
@@ -125,7 +125,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-asda",
@@ -150,7 +150,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-entertainer",
@@ -166,7 +166,7 @@
       "target_price": 50.0,
       "diff_vs_baseline_pct": 0.1765,
       "stock_status": "in_stock",
-      "stock_note": "Online Only，Home Delivery 有貨，免費送貨（2 日內）；冇自取。",
+      "stock_note": "Online Only，Add To Basket 同 Home Delivery 可用，免費送貨（2 日內）。",
       "promo": false,
       "promo_text": "",
       "promo_quantity": null,
@@ -175,7 +175,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     },
     {
       "product_id": "zelda-ocarina-of-time-switch-2-currys",
@@ -200,7 +200,7 @@
       "tags": [
         "Switch 2"
       ],
-      "checked_at": "2026-12-19T21:01:07+00:00"
+      "checked_at": "2026-12-20T08:59:03+00:00"
     }
   ]
 }
