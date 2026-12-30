@@ -1724,7 +1724,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1738,8 +1738,8 @@
       "promo_text": "Buy 2 for £35",
       "promo_quantity": 2,
       "promo_total_price": 35.0,
-      "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "note": "單位價要買 2 件先有",
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1754,7 +1754,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1769,7 +1769,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1784,7 +1784,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1799,7 +1799,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1814,7 +1814,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     },
     {
       "date": "2026-12-30",
@@ -1829,7 +1829,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2026-12-30T14:59:46+00:00"
+      "checked_at": "2026-12-30T21:00:41+00:00"
     }
   ]
 }
