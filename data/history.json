@@ -1964,7 +1964,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -1979,7 +1979,7 @@
       "promo_quantity": 2,
       "promo_total_price": 35.0,
       "note": "單位價要買 2 件先有",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -1994,7 +1994,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "產品頁要入 postcode check stock 先查到送貨/自取存貨，未確認。",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -2009,7 +2009,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -2024,7 +2024,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -2039,7 +2039,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -2054,7 +2054,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     },
     {
       "date": "2027-01-01",
@@ -2069,7 +2069,7 @@
       "promo_quantity": null,
       "promo_total_price": null,
       "note": "",
-      "checked_at": "2027-01-01T14:59:40+00:00"
+      "checked_at": "2027-01-01T21:00:29+00:00"
     }
   ]
 }
